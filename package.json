@@ -4,18 +4,46 @@
   "description": "Lightweight open-source Node.js SDK & CLI for the DuoTalk Private Virtual SMS Number & OTP Verification API.",
   "type": "module",
   "main": "src/client.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/client.js"
+    }
+  },
   "bin": {
     "duotalk": "bin/duotalk.js"
   },
+  "files": [
+    "src/",
+    "bin/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/client.js && node --check bin/duotalk.js && node --check examples/node-otp.js"
+  },
   "keywords": [
     "duotalk",
-    "sms-verification",
+    "sms-api",
+    "otp-verification",
+    "playwright",
+    "cypress",
+    "e2e-testing",
     "virtual-phone-number",
-    "otp-api",
-    "privacy",
-    "qa-testing",
-    "developer-tools"
+    "qa-automation",
+    "nodejs",
+    "cli"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monjurAI/duotalk-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/monjurAI/duotalk-sdk/issues"
+  },
   "homepage": "https://theduotalk.io/developers",
   "license": "MIT",
   "engines": {

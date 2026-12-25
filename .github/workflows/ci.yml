@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: npm test
+
+      - name: JavaScript syntax checks
+        run: npm run check
+
+      - name: Extra syntax checks
+        run: |
+          node --check examples/playwright-sms-otp.spec.js
+          node --check examples/cypress-sms-otp.cy.js
+          node --check test/client.test.js
+
+      - name: Python syntax check
+        run: python3 -m py_compile examples/python_otp.py
+
+      - name: npm pack dry-run
+        run: npm pack --dry-run
