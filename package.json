@@ -1,0 +1,24 @@
+{
+  "name": "duotalk-sdk",
+  "version": "0.1.0",
+  "description": "Lightweight open-source Node.js SDK & CLI for the DuoTalk Private Virtual SMS Number & OTP Verification API.",
+  "type": "module",
+  "main": "src/client.js",
+  "bin": {
+    "duotalk": "bin/duotalk.js"
+  },
+  "keywords": [
+    "duotalk",
+    "sms-verification",
+    "virtual-phone-number",
+    "otp-api",
+    "privacy",
+    "qa-testing",
+    "developer-tools"
+  ],
+  "homepage": "https://theduotalk.io/developers",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
